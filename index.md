@@ -77,6 +77,46 @@ These screenshots document the application developed during Milestone 1. They sh
 
 ![Class Detective registration form](images/signup.png)
 
+## Developer Guide
+
+Class Detective is built using Next.js, React, TypeScript, Tailwind CSS, Prisma, and PostgreSQL.
+
+### Getting Started
+
+Install [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/), then run:
+
+```bash
+git clone https://github.com/class-detective/class-detective.git
+cd class-detective
+npm ci
+npm run dev
+```
+
+Visit [http://localhost:3000](http://localhost:3000) to access the application.
+
+### Project Structure
+
+- `app/` — Pages and API routes.
+- `components/` — Reusable components.
+- `lib/` — Shared application logic.
+- `prisma/` — Database schema.
+- `public/` — Static assets.
+- `scripts/` — Utility scripts and logic tests.
+- `tests/` — Playwright tests.
+
+### Development
+
+Create an `issue-XX` branch from `main` when making changes. Test your changes before submitting a pull request.
+
+```bash
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+GitHub Actions automatically runs ESLint and Playwright. The application is deployed through [Vercel](https://class-detective.vercel.app/).
+
 ## Project Management
 
 Our development is organized through GitHub issues and milestone project boards.
