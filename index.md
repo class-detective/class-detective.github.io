@@ -1,6 +1,6 @@
 # Class Detective
 
-[![Class Detective CI](https://github.com)](https://github.com)
+[![Class Detective CI](https://github.com/class-detective/class-detective/actions/workflows/ci.yml/badge.svg)](https://github.com/class-detective/class-detective/actions/workflows/ci.yml)
 
 **Find the classes you're eligible to take—and plan your next semester with friends.**
 
