@@ -1,5 +1,7 @@
 # Class Detective
 
+[![Class Detective CI](https://github.com)](https://github.com)
+
 **Find the classes you're eligible to take—and plan your next semester with friends.**
 
 ## About Class Detective
