@@ -6,9 +6,11 @@
 
 ## Overview
 
-Class Detective is a web application designed to help students discover courses, understand prerequisites, and plan their academic paths using their course histories.
+Class Detective is a web application designed to help University of Hawaiʻi students simplify course selection and academic planning. Around registration time, students often find courses they're interested in taking, only to discover that they haven't completed the required prerequisites. Checking these requirements against their academic history can be time-consuming. With already busy schedules, Class Detective aims to save students time and allow them to focus their energy elsewhere.
 
-Rather than manually sifting through Star GPS and tediously checking individual prerequisites, students can upload their transcripts to find classes they're eligible for. Class Detective also aims to make planning more collaborative: students will be able to add friends and see which classes their friends are planning to take.
+Class Detective brings course searching and prerequisite checking together in one place. Students can browse available courses, review course and section information, and compare prerequisite requirements against their completed and in-progress coursework to identify classes they may be eligible to take.
+
+The application also supports semester planning by allowing students to organize courses, select specific sections, and visualize their weekly schedules. With future features for connecting with friends and comparing schedules, Class Detective aims to make academic planning more efficient, accessible, and collaborative.
 
 ## Core Features and Project Goals
 
