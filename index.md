@@ -74,110 +74,145 @@ The current version of Class Detective is deployed on Vercel:
 
 ## User Guide
 
-This guide walks through every page of the current Class Detective release. Screenshots use live Spring 2027 UH Mānoa class data and a sample student account. Visit the [deployed application](https://class-detective.vercel.app/) to follow along.
+This guide walks through every page of the final Class Detective release. The screenshots use live Spring 2027 UH Mānoa class data and a sample student account. Open the [deployed application](https://class-detective.vercel.app/) to follow along.
 
 ### Landing Page
 
 ![Class Detective landing page with campus hero and navigation](images/guide/landing.png)
 
-The landing page is the first thing visitors see. It explains what Class Detective does: upload transcripts, search courses, and plan ahead. From here you can:
+The landing page explains what Class Detective does: you upload a transcript, search courses, check your eligibility, and plan your semesters with friends. From this page you can:
 
 - Click **Get started** or **Sign Up** to create an account.
-- Click **Login** if you already have an account.
-- Click **Learn More** or **About** to read more about the project.
-- Click **Courses** in the navigation bar to browse classes without signing in.
+- Click **Login** to sign in to an existing account.
+- Click **Learn More** or **About** to read about the project.
+- Click **Courses** in the navigation bar to browse classes without an account.
 
 ### Creating an Account
 
 ![Sign-up form filled in with a name, major, email, and password](images/guide/signup.png)
 
-Click **Sign Up** to open the registration form. Enter your full name, choose your major from the list, and type your email and password twice to confirm them. Passwords must be 8 to 128 characters. The form checks your entries before submitting. Click **Create account** to save your account to the Class Detective database. You'll be signed in and taken to your dashboard.
+Click **Sign Up** to open the registration form. Enter your full name, then type in the **Search for your major...** box and choose your major. Enter your email and password, then type each one again to confirm it. Passwords must be 8 to 128 characters, and the eye button shows or hides what you typed. Click **Create account**. Class Detective signs you in and opens your dashboard.
 
 ### Logging In
 
 ![Login form with email and password fields](images/guide/login.png)
 
-Returning users click **Login**, enter their email and password, and click **Log in**. Once you're signed in, the navigation bar adds **Planner**, **Friends**, and **Dashboard** links. Click **Log out** in the top-right corner to end your session. You'll be asked to confirm first.
+Click **Login**, enter your email and password, and click **Log in**. After you sign in, the navigation bar shows **Courses**, **Planner**, **Friends**, **Upload**, and **About**, plus **Dashboard** and **Log out** on the right. Class Detective asks you to confirm before it logs you out.
 
 ### Your Dashboard
 
-![Dashboard showing the student's name, email, major, and summary cards](images/guide/dashboard.png)
+![Dashboard showing the academic summary cards and the friends, completed courses, and saved plans sections](images/guide/dashboard.png)
 
-Your dashboard is your account home. It shows:
+The dashboard is your account home. It shows your name, email, and major, and it has these sections:
 
-- Your name, email address, and field of study from registration.
-- Summary counts for completed courses and friends.
-- A **Friends & Shared Plans** panel and a **Completed Courses** list. These fill in as you add friends and save your academic history.
+- **Academic summary:** counts of your completed courses, friends, and saved semester plans.
+- **Friends & Shared Plans:** up to five of your friends, a **Friend requests** button with the number of pending requests, and **View friends**.
+- **Completed Courses:** courses from your saved transcript. Click **View Academic History** to see your full history, or **Upload transcript** (**Manage transcript** after you've saved one) to open the upload page.
+- **Saved Semester Plans:** the semesters you've planned. Click **Open planner** to edit them.
 
-The dashboard is only available when you're signed in. If you aren't, you'll be sent to the login page.
-
-### Browsing and Searching Courses
-
-![Browse Courses page filtered by "software", with ICS 314 expanded to show its sections](images/guide/browse-search.png)
-
-Click **Courses** in the navigation bar to see every ICS course offered at UH Mānoa in Spring 2027. Each course card shows its credits, number of sections, and total open seats. On this page you can:
-
-- Type a course code or name (for example, "314" or "software") in the search box. The list filters as you type, and the counter shows how many courses match.
-- Click a course card to expand it and see each section's CRN, instructor, meeting days and times, and seats filled.
-- Click **View course details** to open that course's full information page.
-
-### Course Details
-
-![ICS 314 course details page with course information, prerequisites, and a sections table](images/guide/course.png)
-
-Each course has its own page (for example, `/courses/ICS-314`). It shows:
-
-- The official course description.
-- **Course Information:** credits, department, semester, number of sections, and open seats.
-- **Prerequisites:** the requirements taken from the course description.
-- **Sections:** every section's CRN, instructor (click the name to email them), days and times, location, seats, and waitlist count.
-
-Click **Back to search** to return to the course list.
+Each section loads separately. If one can't load, it shows its own **Try again** button and the rest of the dashboard still works. You must be signed in to see the dashboard. If you aren't, Class Detective sends you to the login page.
 
 ### Uploading a Transcript
 
-![Transcript upload page after a CSV transcript was converted, showing a table of courses for review](images/guide/upload.png)
+![Upload page with a reviewed transcript, the Save to my profile button, and the privacy note](images/guide/upload.png)
 
-Signed-in students can upload their transcript to build an academic history. To upload one:
+Click **Upload** to add your courses to Class Detective. Your saved transcript is used to show your academic history and to check which courses you can take.
 
-1. Drag your transcript file onto the upload area, or click **Browse files** and choose it. CSV files up to 10 MB are supported.
-2. Class Detective converts the file and shows a **Review your courses** table. The table lists each course's semester, credits, and grade, and marks it Completed or In progress.
-3. Check the summary totals (total courses, completed courses, and credits) to make sure your transcript was read correctly.
-4. Click **Remove file** to clear the upload and start over.
+1. Get your transcript. In STAR, open the **Combination Transcript by Semester**, press Ctrl+P (Cmd+P on a Mac), and choose **Save as PDF** as the destination. You can also upload a CSV transcript.
+2. Drag the file onto **Drag and drop your transcript here**, or click **Browse files**. PDF and CSV files up to 10 MB work.
+3. Check the **Review your courses** table. It lists each course's semester, credits, grade, and status, with totals above it. Click **Remove file** to start over with a different file.
+4. Click **Save to my profile**. If you already saved a transcript, the button says **Replace saved transcript**, and saving replaces the old one.
 
-PDF uploads are recognized but can't be processed yet. Upload a CSV transcript instead. Saving reviewed courses to your account (the **Add courses** button) is planned for the next milestone.
+The **Saved transcript** panel shows the file type, the number of courses, and when you saved it. Click **Remove from profile** to delete your saved transcript. Your file is read on your device. Only your course records, the file type, and the save date are stored, not the original file, your name, or your Banner ID.
+
+### Academic History
+
+![Academic History page with summary totals and the Courses by Semester table](images/guide/academic-history.png)
+
+Click **View Academic History** on the dashboard to see every course from your saved transcript. The page shows your total, completed, and in-progress courses and the credits listed. Under **Courses by Semester**, you can:
+
+- Choose **All courses**, **Completed**, or **In progress** to filter the list.
+- Search by course code or title. Click **Clear filters** to reset.
+- See each course's credits, grade, and status. Transfer courses have a **Transfer** badge.
+
+This page is not an official degree audit. Click **Back to Dashboard** to return.
+
+### Browsing and Searching Courses
+
+![Browse Courses page searched for "ICS 4", showing eligibility badges and ICS 414 expanded with the eligibility explanation and sections](images/guide/browse-search.png)
+
+Click **Courses** in the navigation bar to browse classes. You don't need an account. At the top of the page:
+
+- Choose a **campus** (any UH campus; UH Mānoa is the default) and a **semester**.
+- Pick a department in the **Search subjects...** dropdown.
+- Type a course code or name, such as "314" or "software", in the search box. The list filters as you type.
+
+Each course card shows its credits, number of sections, and open seats. If you've saved a transcript, each card also shows your eligibility: **Eligible**, **Expected to be eligible** (after the courses you're taking now), **Completed**, **Ineligible**, **Approval required**, or **Review required**. Click a card to expand it. You'll see why you're eligible or not under **Your eligibility**, and a table of sections with the CRN, instructor, Rate My Professors rating, days and times, and seats. Click **View course details →** to open the course's full page.
+
+If live UH data can't be reached, Class Detective shows the last saved course information and says when it was last updated.
+
+### Course Details
+
+![ICS 321 course details page with course information, prerequisites checked against the student's history, and a sections table](images/guide/course.png)
+
+Each course has its own page, such as `/courses/ICS-321`. It shows:
+
+- The course description.
+- **Course Information:** credits, department, semester, number of sections, open seats, and course attributes.
+- **Prerequisites:** each requirement, marked **Completed**, **In progress**, **Not taken**, **Grade too low**, or **Not met** based on your transcript, plus a count of how many you've met and your overall eligibility. Requirements with choices say **Complete any one of these options**, and corequisites are labeled. Click **Original catalog description** to read the requirement text from the catalog.
+- **Sections:** each section's CRN, instructor (click the name to email them), days and times, location, seats, and waitlist.
+
+If you aren't signed in or haven't uploaded a transcript, the page asks you to log in and upload your academic history to check your eligibility. Click **Back to search** to return to the course list.
 
 ### Planning Your Semesters
 
-![Course Planner with Spring 2027 containing ICS 314, ICS 311, and ICS 321 and a weekly schedule grid](images/guide/planner.png)
+![Course Planner with Spring 2027 containing three courses, eligibility indicators, and the weekly schedule grid](images/guide/planner.png)
 
-Click **Planner** to build a semester-by-semester course plan. To use it:
+Click **Planner** to build a semester-by-semester plan.
 
-1. Under **Add a Semester**, choose a term and year, then click **+ Add Semester**.
-2. In that semester's **Find a course** box, type a subject or course code such as `ICS` or `ICS 314`.
-3. Choose a section and click **Add**. If a course has more than one section, click **View sections** first.
-4. Each added class appears on the **Weekly Schedule** grid, so you can spot time conflicts. Online or asynchronous classes appear under **Without a fixed time**.
-5. Click a planned course to expand its section details. Click its colored dot to change its schedule color, or click **Course Details** to open the course page.
-6. The cards at the top track your planned semesters, courses, and credits. Click **Remove semester** to delete a semester.
+1. Under **Add a Semester**, choose a term and year, then click **+ Add Semester**. Past semesters can't be added.
+2. In that semester's **Find a course** box, type a subject or course code, such as `ICS` or `ICS 314`.
+3. If the semester's schedule is published, click the **View sections** button (it shows how many sections there are), then click **Add** next to the section you want. If the schedule isn't out yet, the planner says **Planning ahead**, and you click **Add to plan** to add the course without choosing a section.
+4. Each class appears on the **Weekly Schedule**, so you can spot time conflicts. Online or asynchronous classes appear under **Without a fixed time**.
+5. Each planned course shows whether you're eligible to take it, based on your saved transcript.
+6. Click a planned course to see its section, instructor rating, and meeting times. Click its colored dot to change its schedule color, or click **Course Details** to open the course page in a new tab.
+7. The cards at the top count your planned semesters, courses, and estimated credits. Click **Remove** to drop a course or **Remove Semester** to drop a semester. Click **Undo** if you change your mind.
+
+Your plan saves automatically and shows **All changes saved** when it's done. If a save fails, click **Retry**. Class Detective warns you before you leave the page with unsaved changes.
 
 ### Friends
 
-![Friends page with friend code, add a friend form, friends list, and friend requests panels](images/guide/friends.png)
+![Friends page with your friend code, the Add a friend form, and your friends list](images/guide/friends.png)
 
-Click **Friends** to see the social side of Class Detective. This page has the planned layout for:
+Click **Friends** to connect with classmates.
 
-- **Your friend code:** a code you can copy and share with classmates.
-- **Add a friend:** enter a classmate's friend code to find them and send a request.
-- **Friends:** the people you're connected with.
-- **Friend requests:** accept or decline incoming requests and cancel ones you've sent.
+- **Your friend code:** a six-digit code. Click **Copy** and send it to a classmate.
+- **Add a friend:** enter a classmate's code and click **Find friend**. When they appear, click **Send request**.
+- **Friends:** the people you're connected with. Click **View friend** to open a friend's page. To remove a friend, click **Remove friend**, choose them, and confirm.
 
-Adding a friend never shares your plans automatically, because plan sharing is opt-in. Friend codes and requests will be connected to the database in Milestone 3.
+Adding a friend does not share your plans or academic history. Sharing is always your choice.
+
+### Friend Requests
+
+![Friend Requests page with incoming and outgoing requests](images/guide/friend-requests.png)
+
+Click **View requests** on the Friends page, or **Friend requests** on the dashboard. Under **Incoming requests**, click **Accept** or **Decline**. Under **Sent requests**, click **Cancel request** to take one back. Click **Back to Friends** to return.
+
+### A Friend's Page
+
+![A friend's page with the schedule comparison, plan sharing, and Classes you can take together](images/guide/friend-page.png)
+
+Each friend has a page where you can plan together:
+
+- **Compare plans:** choose a semester to see your schedule, your friend's, or both on one weekly grid. Matching classes are marked **Same course** or **Same section**, and open times you share are marked **Shared downtime**. You only see the plans your friend has shared with you.
+- **Plan sharing:** click **Share plan** next to a semester to let this friend see it. Click **Stop sharing** to hide it again. Sharing one semester keeps your other plans and your academic history private.
+- **Classes you can take together:** both of you click **Share my eligibility**. Then choose a term, check the subject (it starts as `ICS`), and click **Find classes**. Class Detective lists the classes you're both eligible for. A class marked **After current courses** means one of you needs to finish a course you're taking now. Only the matching classes are shared, never your grades or course history. Click **Stop sharing eligibility** to turn it off.
 
 ### About
 
 ![About page describing the Class Detective project and team](images/guide/about.png)
 
-The **About** page explains the problem Class Detective solves for UH students, summarizes its main features (searching courses, planning ahead, tracking progress, and connecting with friends), and introduces the team in **Meet the Team**.
+The **About** page explains the problem Class Detective solves for UH students, summarizes its main features, and introduces the team under **Meet the Team**.
 
 ## Developer Guide
 
