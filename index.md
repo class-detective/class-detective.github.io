@@ -216,7 +216,7 @@ The **About** page explains the problem Class Detective solves for UH students, 
 
 ## Developer Guide
 
-Class Detective is built using Next.js, React, TypeScript, Tailwind CSS, Prisma, and PostgreSQL.
+Class Detective is built using Next.js, React, TypeScript, Tailwind CSS, Prisma, and PostgreSQL. The application retrieves course information from UH's course API and instructor ratings from Rate My Professors.
 
 ### Getting Started
 
@@ -230,7 +230,7 @@ npm ci
 
 ### Database Configuration
 
-Class Detective uses PostgreSQL for student accounts and login sessions. Create a development database using [Prisma Postgres](https://www.prisma.io/postgres), or obtain access to a development database from the team. Use a separate database for automated tests.
+Class Detective uses PostgreSQL to store student accounts, login sessions, academic histories, semester plans, friendships, sharing preferences, and cached course data. Create a development database using [Prisma Postgres](https://www.prisma.io/postgres), or obtain access to a development database from the team. Use a separate database for automated tests.
 
 Copy `.env.example` to `.env.local` (`cp .env.example .env.local` on macOS/Linux or `Copy-Item .env.example .env.local` in PowerShell). Replace the placeholders with the appropriate connection strings:
 
@@ -256,29 +256,70 @@ Visit [http://localhost:3000](http://localhost:3000) to access the application. 
 ### Project Structure
 
 - `app/` — Pages and API routes.
-- `components/` — Reusable components.
-- `lib/` — Shared application logic and database access.
+- `components/` — Reusable interface components.
+- `lib/` — Shared application logic, prerequisite evaluation, caching, and database access.
 - `prisma/` — Database schema and migrations.
 - `public/` — Static assets.
-- `scripts/` — Utility scripts and logic tests.
+- `scripts/` — Utility scripts, transcript converters, and unit tests.
 - `tests/` — Playwright tests, page objects, and fixtures.
 - `.github/workflows/` — GitHub Actions workflows.
 
+### Application Architecture
+
+**Accounts and Academic History:** Students can upload CSV and PDF transcripts to personalize their course eligibility results. Transcripts are processed in the browser, and only the necessary academic information and save details are retained. Students can replace or remove their saved transcript.
+
+**Course Data and Eligibility:** Course information is retrieved from UH's course API. Prerequisites are evaluated against a student's completed and in-progress courses to provide eligibility guidance, rather than a guarantee of registration. Instructor ratings are retrieved separately from Rate My Professors.
+
+**Semester Planning:** Students can create and save semester plans using published UH Mānoa course offerings. The Planner also supports provisional planning for future semesters whose offerings have not yet been published.
+
+**Friends and Collaborative Planning:** Students can connect with friends, share semester plans, compare schedules, identify shared downtime, and discover mutually eligible courses. Plan sharing and eligibility sharing are managed separately. Mutual eligibility requires permission from both students and does not expose their grades or academic histories.
+
+### Course Data Caching and Outage Handling
+
+To reduce the impact of UH API outages, Class Detective saves previously retrieved course information in its database. When live data is unavailable, the application can display cached information while informing users that it may be outdated. Stale seat availability is not presented as current.
+
+With the development server running normally, warm the cache for selected departments:
+
+```bash
+node scripts/warm-course-cache.mjs http://localhost:3000 202730 MAN ICS MATH COMG
+```
+
+This example uses Spring 2027 (`202730`) at UH Mānoa (`MAN`). To simulate an outage, stop the server and run the following in PowerShell:
+
+```powershell
+$env:COURSE_DATA_OFFLINE = '1'
+npm run dev
+```
+
+On macOS/Linux, use `COURSE_DATA_OFFLINE=1 npm run dev`. Previously cached course data should remain available; uncached offerings cannot be retrieved during a complete outage.
+
+To restore live retrieval, stop the server, run `Remove-Item Env:COURSE_DATA_OFFLINE` in PowerShell (or `unset COURSE_DATA_OFFLINE` on macOS/Linux), and restart with `npm run dev`. This simulation only applies in development.
+
 ### Development and Testing
 
-Create an `issue-XX` branch from the latest `main` branch when making changes. Modify the relevant pages, components, or shared logic and use the local development server to review your changes. Test your changes before submitting a pull request:
+Create an `issue-XX` branch from the latest `main` branch when making changes. Use the local development server to review your changes and run the following checks before submitting a pull request:
 
 ```bash
 npm run lint
+npm run test:unit
 npm run build
 npx playwright install chromium
 npm run db:migrate:playwright
 npm run test:e2e
 ```
 
-Playwright starts its own Next.js server on port 3100 and uses the dedicated testing database configured in `.env.local`. Tests use fictional student accounts and may leave records in the testing database. To view the HTML report, run `npx playwright show-report`.
+Unit tests verify individual functions and shared application logic. Playwright tests verify user interactions through a browser. Playwright starts its own Next.js server on port 3100 and uses the dedicated testing database configured in `.env.local`. Its student fixtures create fictional accounts and attempt to remove them after testing. Interrupted runs may leave test records behind. Always use fictional data for development and testing.
 
-Open a pull request targeting `main`, reference the corresponding issue, and request a peer review. GitHub Actions runs ESLint and Playwright on pull requests and pushes to `main`. Both testing database connection strings must be configured as repository secrets named `PLAYWRIGHT_DATABASE_URL` and `PLAYWRIGHT_DATABASE_URL_POOLED`. Resolve failing checks before merging.
+To rerun failed browser tests or view the HTML report:
+
+```bash
+npx playwright test --last-failed
+npx playwright show-report
+```
+
+### Continuous Integration
+
+Open a pull request targeting `main`, reference the corresponding issue, and request a peer review. GitHub Actions runs ESLint, unit tests, and Playwright on pull requests and pushes to `main`. Both testing database connection strings must be configured as repository secrets named `PLAYWRIGHT_DATABASE_URL` and `PLAYWRIGHT_DATABASE_URL_POOLED`. Resolve failing checks before merging.
 
 ### Deployment
 
