@@ -1,0 +1,27 @@
+---
+---
+
+@import 'jekyll-theme-leap-day';
+
+// Declutter the left sidebar.
+// The theme adds every h1/h2/h3 to the fixed sidebar, which on this page
+// is ~40 links and runs underneath the fixed footer.
+
+// 1. Only list the main (h1/h2) sections; subsections stay on the page.
+nav ul li.tag-h3 {
+  display: none;
+}
+
+// 2. Never let the sidebar reach the footer: cap its height and let it
+//    scroll on its own if a window is too short.
+nav {
+  max-height: calc(100vh - 220px - 90px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+// 3. Give the footer a little separation from the nav.
+footer {
+  font-size: 12px;
+  opacity: 0.8;
+}
