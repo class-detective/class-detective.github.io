@@ -74,7 +74,7 @@ Milestone 3 focused on completing our core features, improving reliability, and 
 
 - Saved semester plans, academic histories, and a dashboard with live student data.
 - Friend requests, sharing permissions, schedule comparisons, and shared course eligibility.
-- Improved transcript processing and student data privacy.
+- Improved prerequisite guidance, transcript processing, and student data privacy.
 - Course data caching to support browsing during API outages.
 - Easier course discovery, planning, and navigation.
 - Expanded automated testing, with over 100 browser tests.
@@ -331,7 +331,7 @@ npx playwright show-report
 
 ### Continuous Integration
 
-Open a pull request targeting `main`, reference the corresponding issue, and request a peer review. GitHub Actions runs ESLint, unit tests, and Playwright on pull requests and pushes to `main`. Both testing database connection strings must be configured as repository secrets named `PLAYWRIGHT_DATABASE_URL` and `PLAYWRIGHT_DATABASE_URL_POOLED`. Resolve failing checks before merging.
+Open a pull request targeting `main`, reference the corresponding issue, and request a peer review. GitHub Actions runs a production build, ESLint, unit tests, and Playwright on pull requests and pushes to `main`. Both testing database connection strings must be configured as repository secrets named `PLAYWRIGHT_DATABASE_URL` and `PLAYWRIGHT_DATABASE_URL_POOLED`. Resolve failing checks before merging.
 
 ### Deployment
 
