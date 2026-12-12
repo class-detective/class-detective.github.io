@@ -372,7 +372,7 @@ The most common areas for improvement involved user interface consistency, reduc
 
 ## Development Team
 
-- [Jenna Harrison](https://jennaharrison.github.io/)
+- Jenna Harrison
 - Evan Morgan
 - John Leevi Domingo
 - Charles Thompson
