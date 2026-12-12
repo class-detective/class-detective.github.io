@@ -276,11 +276,103 @@ After the core features are working, additional features we may explore include:
 
 ## Community Feedback
 
-Suggestions and bug reports can be submitted through the [application repository's issues page](https://github.com/class-detective/class-detective/issues). Community feedback findings have not yet been documented here.
+Suggestions and bug reports can be submitted through the [application repository's issues page](https://github.com/class-detective/class-detective/issues).
+
+### Student 1
+
+**Positive Feedback:**
+- Liked the clean and straightforward user interface.
+- Appreciated being able to immediately see course eligibility based on their transcript.
+- Liked being able to see eligible courses when planning with friends.
+
+**Suggestions for Improvement:**
+- Felt that the interface resembled Google Forms and could benefit from a more modern design.
+- Suggested adding more visual elements and improving color contrast.
+- Recommended supporting friends from different disciplines by indicating which courses are required or elective for each person when planning together.
+
+### Student 2
+
+**Positive Feedback:**
+- Thought all of the core features were useful and appreciated having so much information consolidated in one place.
+- Particularly liked the integration of course availability across the UH system.
+- Appreciated the thought put into the planner and how students would realistically use it.
+- Described Class Detective as a genuinely useful tool with a lot of potential.
+
+**Suggestions for Improvement:**
+- Add a dark mode option.
+- Include direct links to STAR, UH Course Availability, and official UH course pages.
+- Add campus maps and walking directions to visualize classroom locations, distances, and travel times.
+- Integrate campus navigation with the Friends feature to suggest meetup locations based on everyone's schedules.
+- Add a timeline view to visualize where students would be throughout the day.
+- Move the "Open in Planner" button next to course details for easier access.
+- Make the Filters panel header entirely clickable, while requiring users to click a dedicated button or caret to expand course results.
+- Improve consistency across header styles, dropdowns, caret icons, button colors, and card layouts.
+- Bold dynamic values in the Browse Courses subtitle.
+- Add missing labels for open seats and caret icons to the Course Level and Credits filters.
+- Update the favicon to match the main website logo.
+- Clarify the purpose and functionality of Shared Downtime.
+
+**Bugs Reported:**
+- The "Open in Planner" button does not consistently add selected courses to the Planner, although navigating directly to the generated URL works.
+- ICS 110P5 at Kapiolani Community College could not be found.
+- The live UH course data warning occasionally appears even when UH systems seem to be operational.
+- On iPhone, course colors cannot be changed in either Chrome or Safari.
+
+### Student 3
+
+**Positive Feedback:**
+- Liked the detailed course information, search functionality, timeslots, and instructor information.
+- Appreciated the Rate My Professor links.
+- Thought the user interface looked great.
+- Noticed that most features loaded quickly, likely due to caching.
+
+**Suggestions for Improvement:**
+- Reduce the number of clicks required for common workflows, such as selecting dropdowns, adding information, navigating pages, accessing Rate My Professor, uploading transcripts, and signing in.
+- Display cached information directly on course pages, including professor ratings and comments.
+- Add filters for required courses and visual curriculum course maps.
+- Regularly retrieve information from Rate My Professor, UH, STAR, and other sources.
+- Explore direct UH/Duo sign-in integration.
+- Add campus map functionality that can generate or export walking routes based on scheduled classes.
+- Explore an AI-powered academic advising assistant using retrieval-augmented generation (RAG) and major/course requirement information.
+- Improve backend performance and data presentation using available Vercel capabilities.
+- Consider streaming or pagination for large course listings and combo boxes.
+- Add optional themes or fun features, such as a small animal chatbot.
+
+*Note: This student mentioned that they did not log in, so they may not have experienced all of the application's functionality.*
+
+### Student 4
+
+**Positive Feedback:**
+- Specifically appreciated the Rate My Professor integration.
+
+**Suggestions for Improvement:**
+- Add a direct link to Rate My Professor.
+- Explore integrating with STAR or UH transcripts so students can retrieve their academic information without manually uploading transcripts.
+
+**Bugs Reported:**
+- Some courses display negative seat availability. For example, ICS 635 displayed -4 available seats out of 20.
+
+### Student 5
+
+**Positive Feedback:**
+- Described the user interface as very smooth.
+
+**Suggestions for Improvement:**
+- Improve the course planner so that it can display classes without requiring additional user input.
+
+**Bugs Reported:**
+- Course information needs to be refreshed to display updated information.
+
+### Overall Findings
+
+Overall, feedback from the five community members was positive. Testers appreciated the application's clean interface, course eligibility checking, course availability information, detailed class information, and planning features. Several testers also highlighted the convenience of having multiple UH resources consolidated into one application.
+
+The most common areas for improvement involved user interface consistency, reducing unnecessary interactions, improving course information reliability, and providing additional integrations with UH resources. Testers also suggested several potential future features, including dark mode, campus maps, improved transcript integration, and additional planning tools.
+
 
 ## Development Team
 
-- Jenna Harrison
+- [Jenna Harrison](https://jennaharrison.github.io/)
 - Evan Morgan
 - John Leevi Domingo
 - Charles Thompson
