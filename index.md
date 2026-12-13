@@ -12,38 +12,44 @@ Class Detective brings course searching and prerequisite checking together in on
 
 The application also supports semester planning by allowing students to organize courses, select specific sections, and visualize their weekly schedules. Students can also connect with friends and compare schedules. By making course information and eligibility easier to understand, Class Detective aims to help the UH community make more informed enrollment decisions and plan their semesters with greater confidence.
 
-## Core Features and Project Goals
+## Deployment
+
+The current version of Class Detective is deployed on Vercel:
+
+[Visit the Class Detective application](https://class-detective.vercel.app/)
+
+## Core Features
 
 ### Student Accounts
 
-Create an account and sign in. Account information is stored in PostgreSQL, and saving academic information and course plans is part of our broader project goals.
+Create an account to save your academic history, semester plans, and sharing preferences. Edit your profile from the dashboard.
 
-### Transcript Uploads and Course Entry
+### Transcript Uploads and Academic History
 
-Upload a CSV or PDF academic transcript to preview completed coursework. Building and maintaining a saved academic history is a project goal.
+Upload a CSV or PDF transcript, review your courses, and save them to your profile. View, replace, or remove your saved academic history.
 
 ### Course Search and Information
 
-Browse available courses, search for classes, and view course details such as descriptions, credits, and prerequisites.
+Browse courses by campus, semester, and department. Explore course descriptions, prerequisites, sections, and instructor ratings.
 
 ### Prerequisite and Eligibility Guidance
 
-Compare course requirements with completed coursework to identify classes a student may be eligible to take. Courses requiring instructor or department consent may need additional review.
+Compare course requirements with your academic history to find classes you may be eligible to take. Some requirements need additional review or approval.
 
 ### Academic Planning
 
-Explore courses for future semesters and keep track of classes you plan to take.
+Build and save semester plans, choose course sections, and visualize your weekly schedule. Plan ahead even before future schedules are published.
 
 ### Friends and Shared Plans
 
-The friends and shared plans features are intended to help students coordinate schedules and plan classes together. The interface and development previews provide a foundation for this functionality.
+Connect with friends, choose which plans to share, compare schedules and downtime, and discover classes you may be able to take together.
 
 ## Milestone 1: Foundation
 
 Milestone 1 established the initial application and development workflow. Our team has worked on:
 
 - A deployed Next.js application with a landing page and shared navigation.
-- Front-end login and registration pages, including form fields and basic validation. Full account authentication is still being integrated.
+- Front-end login and registration pages, including form fields and basic validation. Full account authentication was still being integrated at this stage.
 - A course-browsing interface and course-information displays.
 - Initial integration with University of Hawaiʻi course data.
 - A transcript JSON structure and tools for processing transcript data.
@@ -51,7 +57,7 @@ Milestone 1 established the initial application and development workflow. Our te
 
 ## Milestone 2: Application Development
 
-Milestone 2 expands Class Detective beyond the initial application and establishes a more complete development and testing workflow. Our team has worked on:
+Milestone 2 expanded Class Detective beyond the initial application and established a more complete development and testing workflow. Our team has worked on:
 
 - PostgreSQL-backed student accounts and login sessions using Prisma, including registration, authentication, and logout.
 - An authenticated dashboard displaying student account information.
@@ -60,128 +66,169 @@ Milestone 2 expands Class Detective beyond the initial application and establish
 - Friends and schedule comparison interfaces, including development previews of shared plans.
 - Playwright availability and workflow tests, along with GitHub Actions continuous integration using a dedicated testing database.
 
-Persistent course plans, academic history, and fully integrated friend sharing are ongoing areas of development.
+Persistent course plans, academic history, and fully integrated friend sharing remained areas of development for M3.
 
-## Milestone 3: Next Steps
+## Milestone 3: Integration and Refinement
 
-Milestone 3 will focus on completing the remaining feature integrations, improving reliability and usability, and polishing the application for the final release. See the [Milestone 3 Project Board](https://github.com/orgs/class-detective/projects/4/views/2?layout=table) for planned work.
+Milestone 3 focused on completing our core features, improving reliability, and responding to community feedback. Our team has worked on:
 
-## Deployment
+- Saved semester plans, academic histories, and a dashboard with live student data.
+- Friend requests, sharing permissions, schedule comparisons, and shared course eligibility.
+- Improved prerequisite guidance, transcript processing, and student data privacy.
+- Course data caching to support browsing during API outages.
+- Easier course discovery, planning, and navigation.
+- Expanded automated testing, with over 100 browser tests.
 
-The current version of Class Detective is deployed on Vercel:
+Community feedback also led to automatic data refreshing and improved department discovery. In testing, the Spring 2027 UH Mānoa department list grew from 98 to 151 departments.
 
-[Visit the Class Detective application](https://class-detective.vercel.app/)
+See the [Milestone 3 Project Board](https://github.com/orgs/class-detective/projects/4/views/2?layout=table) for the full development history.
 
 ## User Guide
 
-This guide walks through every page of the current Class Detective release. Screenshots use live Spring 2027 UH Mānoa class data and a sample student account. Visit the [deployed application](https://class-detective.vercel.app/) to follow along.
+This guide introduces Class Detective’s main features using sample student accounts and Spring 2027 UH Mānoa courses. Open the [deployed application](https://class-detective.vercel.app/) to follow along.
 
 ### Landing Page
 
 ![Class Detective landing page with campus hero and navigation](images/guide/landing.png)
 
-The landing page is the first thing visitors see. It explains what Class Detective does: upload transcripts, search courses, and plan ahead. From here you can:
-
-- Click **Get started** or **Sign Up** to create an account.
-- Click **Login** if you already have an account.
-- Click **Learn More** or **About** to read more about the project.
-- Click **Courses** in the navigation bar to browse classes without signing in.
+From the landing page, click **Get Started** to create an account or open your dashboard if you are already signed in. Use **Login** to sign in, **Learn More** to read about the project, or **Courses** to browse classes without an account.
 
 ### Creating an Account
 
 ![Sign-up form filled in with a name, major, email, and password](images/guide/signup.png)
 
-Click **Sign Up** to open the registration form. Enter your full name, choose your major from the list, and type your email and password twice to confirm them. Passwords must be 8 to 128 characters. The form checks your entries before submitting. Click **Create account** to save your account to the Class Detective database. You'll be signed in and taken to your dashboard.
+Click **Sign Up** to open the registration form. Enter your full name, then type in the **Search for your major...** box and choose your major. Enter your email and password, then type each one again to confirm it. Passwords must be 8 to 128 characters, and the eye button shows or hides what you typed. Click **Create account**. Class Detective signs you in and opens your dashboard.
 
 ### Logging In
 
 ![Login form with email and password fields](images/guide/login.png)
 
-Returning users click **Login**, enter their email and password, and click **Log in**. Once you're signed in, the navigation bar adds **Planner**, **Friends**, and **Dashboard** links. Click **Log out** in the top-right corner to end your session. You'll be asked to confirm first.
+Click **Login**, enter your email and password, and click **Log in**. Once signed in, use the navigation bar to access **Courses**, **Planner**, **Academic History**, **Friends**, and **Dashboard**. Class Detective asks for confirmation before logging you out.
 
 ### Your Dashboard
 
-![Dashboard showing the student's name, email, major, and summary cards](images/guide/dashboard.png)
+![Dashboard showing account information, friends, completed courses, and saved semester plans](images/guide/dashboard.png)
 
-Your dashboard is your account home. It shows:
+The dashboard is your account home. Click **Edit profile** to update your name or major. Below your profile are three sections, each with a count:
 
-- Your name, email address, and field of study from registration.
-- Summary counts for completed courses and friends.
-- A **Friends & Shared Plans** panel and a **Completed Courses** list. These fill in as you add friends and save your academic history.
+- **Friends & Shared Plans:** view friends and pending requests.
+- **Completed Courses:** open **View Academic History** to review your courses, or **Upload transcript** to add or replace your transcript.
+- **Saved Semester Plans:** open a saved semester or click **Open planner** to edit your plans.
 
-The dashboard is only available when you're signed in. If you aren't, you'll be sent to the login page.
-
-### Browsing and Searching Courses
-
-![Browse Courses page filtered by "software", with ICS 314 expanded to show its sections](images/guide/browse-search.png)
-
-Click **Courses** in the navigation bar to see every ICS course offered at UH Mānoa in Spring 2027. Each course card shows its credits, number of sections, and total open seats. On this page you can:
-
-- Type a course code or name (for example, "314" or "software") in the search box. The list filters as you type, and the counter shows how many courses match.
-- Click a course card to expand it and see each section's CRN, instructor, meeting days and times, and seats filled.
-- Click **View course details** to open that course's full information page.
-
-### Course Details
-
-![ICS 314 course details page with course information, prerequisites, and a sections table](images/guide/course.png)
-
-Each course has its own page (for example, `/courses/ICS-314`). It shows:
-
-- The official course description.
-- **Course Information:** credits, department, semester, number of sections, and open seats.
-- **Prerequisites:** the requirements taken from the course description.
-- **Sections:** every section's CRN, instructor (click the name to email them), days and times, location, seats, and waitlist count.
-
-Click **Back to search** to return to the course list.
+If one section fails to load, click **Try again** to reload that section.
 
 ### Uploading a Transcript
 
-![Transcript upload page after a CSV transcript was converted, showing a table of courses for review](images/guide/upload.png)
+![Upload page with a reviewed transcript, the Save to my profile button, and the privacy note](images/guide/upload.png)
 
-Signed-in students can upload their transcript to build an academic history. To upload one:
+Open the transcript upload page from your dashboard or Academic History to add your courses to Class Detective. Your saved transcript is used to show your academic history and to check which courses you can take.
 
-1. Drag your transcript file onto the upload area, or click **Browse files** and choose it. CSV files up to 10 MB are supported.
-2. Class Detective converts the file and shows a **Review your courses** table. The table lists each course's semester, credits, and grade, and marks it Completed or In progress.
-3. Check the summary totals (total courses, completed courses, and credits) to make sure your transcript was read correctly.
-4. Click **Remove file** to clear the upload and start over.
+1. Get your transcript. In STAR, open the **Combination Transcript by Semester**, press Ctrl+P (Cmd+P on a Mac), and choose **Save as PDF** as the destination. You can also upload a CSV transcript.
+2. Drag the file onto **Drag and drop your transcript here**, or click **Browse files**. PDF and CSV files up to 10 MB work.
+3. Check the **Review your courses** table. It lists each course's semester, credits, grade, and status, with totals above it. Click **Remove file** to start over with a different file.
+4. Click **Save to my profile**. If you already saved a transcript, the button says **Replace saved transcript**, and saving replaces the old one.
 
-PDF uploads are recognized but can't be processed yet. Upload a CSV transcript instead. Saving reviewed courses to your account (the **Add courses** button) is planned for the next milestone.
+After saving, use **View Academic History** or **Browse Courses** to continue. The **Saved transcript** panel shows the file type, the number of courses, and when you saved it. Click **Remove from profile** to delete your saved transcript. Your file is read on your device. Only your course records, the file type, and the save date are stored, not the original file, your name, or your Banner ID.
+
+### Academic History
+
+![Academic History page with summary totals and courses grouped by semester](images/guide/academic-history.png)
+
+Open **Academic History** from the navigation bar or dashboard. Your saved transcript is organized by semester, with totals for course records, completed courses, in-progress courses, and listed credits.
+
+- Filter by course status, such as **Passed**, **Failed**, or **In progress**, or search by course code or title.
+- Review grades, credits, and individual course attempts. Transfer courses are labeled separately.
+- Open a linked UH course code for more information, or click **Upload new transcript** to manage your saved transcript.
+
+This page is not an official degree audit. Listed credits are not necessarily earned credits.
+
+### Browsing and Searching Courses
+
+![Browse Courses page searched for "ICS 4", showing eligibility badges and ICS 414 expanded with the eligibility explanation and sections](images/guide/browse-search.png)
+
+Click **Courses** in the navigation bar to browse classes. You don't need an account. At the top of the page:
+
+- Choose a **campus** (any UH campus; UH Mānoa is the default) and a **semester**.
+- Pick a department in the **Search subjects...** dropdown.
+- Type a course code or name, such as "314" or "software", in the search box. The list filters as you type.
+
+Each course card shows its credits, number of sections, and open seats. If you've saved a transcript, each card also shows your eligibility: **Eligible**, **Expected to be eligible** (after the courses you're taking now), **Completed**, **Ineligible**, **Approval required**, or **Review required**. Click a card to expand it. You'll see why you're eligible or not under **Your eligibility**, and a table of sections with the CRN, instructor, Rate My Professors rating, days and times, and seats. Click **View course details →** to open the course's full page.
+
+If live UH data cannot be reached, Class Detective can show previously cached course information and indicate when it was last updated.
+
+### Course Details
+
+![ICS 321 course details page with course information, prerequisites checked against the student's history, and a sections table](images/guide/course.png)
+
+Each course has its own page, such as `/courses/ICS-321`. It shows:
+
+- The course description.
+- **Course Information:** credits, department, semester, number of sections, open seats, and course attributes.
+- **Prerequisites:** each requirement, marked **Completed**, **In progress**, **Not taken**, **Grade too low**, or **Not met** based on your transcript, plus a count of how many you've met and your overall eligibility. Requirements with choices say **Complete any one of these options**, and corequisites are labeled. Click **Original catalog description** to read the requirement text from the catalog.
+- **Sections:** each section’s CRN, instructor, days and times, location, seats, and waitlist. Instructor ratings are shown when available.
+- **Your friends:** see friends who have shared plans containing this course, or check shared eligibility when both of you have opted in.
+
+For supported UH Mānoa courses, click **Open in Planner** to start planning the course without automatically adding it.
+
+If you aren't signed in or haven't uploaded a transcript, the page asks you to log in and upload your academic history to check your eligibility. Click **Back to search** to return to the course list.
 
 ### Planning Your Semesters
 
-![Course Planner with Spring 2027 containing ICS 314, ICS 311, and ICS 321 and a weekly schedule grid](images/guide/planner.png)
+![Course Planner with Spring 2027 containing three courses, eligibility indicators, and the weekly schedule grid](images/guide/planner.png)
 
-Click **Planner** to build a semester-by-semester course plan. To use it:
+Click **Planner** to build a semester-by-semester plan.
 
-1. Under **Add a Semester**, choose a term and year, then click **+ Add Semester**.
-2. In that semester's **Find a course** box, type a subject or course code such as `ICS` or `ICS 314`.
-3. Choose a section and click **Add**. If a course has more than one section, click **View sections** first.
-4. Each added class appears on the **Weekly Schedule** grid, so you can spot time conflicts. Online or asynchronous classes appear under **Without a fixed time**.
-5. Click a planned course to expand its section details. Click its colored dot to change its schedule color, or click **Course Details** to open the course page.
-6. The cards at the top track your planned semesters, courses, and credits. Click **Remove semester** to delete a semester.
+1. Under **Add a Semester**, choose a term and year, then click **+ Add Semester**. Past semesters can't be added.
+2. Under **Find a course**, choose a department to see its courses immediately. Filter the results by course number or title, or enter a full course code such as `ICS 314`.
+3. If the semester's schedule is published, click the **View sections** button (it shows how many sections there are), then click **Add** next to the section you want. If the schedule isn't out yet, the planner says **Planning ahead**, and you click **Add to plan** to add the course without choosing a section.
+4. Each class appears on the **Weekly Schedule**, so you can spot time conflicts. Online or asynchronous classes appear under **Without a fixed time**.
+5. Each planned course shows whether you're eligible to take it, based on your saved transcript.
+6. Click a planned course to see its section, instructor rating, and meeting times. Click its colored dot to change its schedule color, or click **Course Details** to open the course page in a new tab.
+7. The cards at the top count your planned semesters, courses, and estimated credits. Click **Remove** to drop a course or **Remove Semester** to drop a semester. Click **Undo** if you change your mind.
+
+Your plan saves automatically and shows **All changes saved** when it's done. If a save fails, click **Retry**. Class Detective warns you before you leave the page with unsaved changes.
 
 ### Friends
 
-![Friends page with friend code, add a friend form, friends list, and friend requests panels](images/guide/friends.png)
+![Friends page with your friend code, the Add a friend form, and your friends list](images/guide/friends.png)
 
-Click **Friends** to see the social side of Class Detective. This page has the planned layout for:
+Click **Friends** to connect with classmates.
 
-- **Your friend code:** a code you can copy and share with classmates.
-- **Add a friend:** enter a classmate's friend code to find them and send a request.
-- **Friends:** the people you're connected with.
-- **Friend requests:** accept or decline incoming requests and cancel ones you've sent.
+- **Your friend code:** your code is hidden by default. Reveal it, then click **Copy** to share it with a classmate.
+- **Add a friend:** enter a classmate's code and click **Find friend**. When they appear, click **Send request**.
+- **Friends:** the people you're connected with. Click **View friend** to open a friend's page. To remove a friend, click **Remove friend**, choose them, and confirm.
 
-Adding a friend never shares your plans automatically, because plan sharing is opt-in. Friend codes and requests will be connected to the database in Milestone 3.
+Adding a friend does not share your plans or academic history. Sharing is always your choice.
+
+### Friend Requests
+
+![Friend Requests page with incoming and outgoing requests](images/guide/friend-requests.png)
+
+Open **Friend requests** from Friends or the dashboard. The navigation bar shows a badge when you have incoming requests. Under **Incoming requests**, click **Accept** or **Decline**. Under **Sent requests**, click **Cancel request** to take one back. Click **Back to Friends** to return. Request counts and lists refresh automatically.
+
+### A Friend's Page
+
+![A friend's page showing both students' weekly schedules](images/guide/friend-page.png)
+
+Each friend has a page where you can plan together:
+
+- **Plan sharing:** choose a semester and click **Share plan** to let this friend see it. Click **Stop sharing** to hide it again.
+- **Weekly Schedule:** select a semester to compare and display your schedule, your friend’s, or both. See matching classes and shared downtime when both plans are available.
+- **Classes you can take together:** both friends must enable **Share my eligibility**. Choose a semester and department, then click **Find classes** to see matching eligibility results. Click **Stop sharing eligibility** to revoke access.
+
+![Shared eligibility results showing courses both friends may be able to take](images/guide/shared-eligibility.png)
+
+Shared plans and permissions refresh automatically while you are using the page. Eligibility results are guidance, not enrollment approval. Your grades and academic history are not shared with friends.
 
 ### About
 
 ![About page describing the Class Detective project and team](images/guide/about.png)
 
-The **About** page explains the problem Class Detective solves for UH students, summarizes its main features (searching courses, planning ahead, tracking progress, and connecting with friends), and introduces the team in **Meet the Team**.
+The **About** page explains the problem Class Detective solves for UH students, summarizes its main features, and introduces the team under **Meet the Team**.
 
 ## Developer Guide
 
-Class Detective is built using Next.js, React, TypeScript, Tailwind CSS, Prisma, and PostgreSQL.
+Class Detective is built using Next.js, React, TypeScript, Tailwind CSS, Prisma, and PostgreSQL. The application retrieves course information from UH's course API and instructor ratings from Rate My Professors.
 
 ### Getting Started
 
@@ -195,7 +242,7 @@ npm ci
 
 ### Database Configuration
 
-Class Detective uses PostgreSQL for student accounts and login sessions. Create a development database using [Prisma Postgres](https://www.prisma.io/postgres), or obtain access to a development database from the team. Use a separate database for automated tests.
+Class Detective uses PostgreSQL to store student accounts, login sessions, academic histories, semester plans, friendships, sharing preferences, and cached course data. Create a development database using [Prisma Postgres](https://www.prisma.io/postgres), or obtain access to a development database from the team. Use a separate database for automated tests.
 
 Copy `.env.example` to `.env.local` (`cp .env.example .env.local` on macOS/Linux or `Copy-Item .env.example .env.local` in PowerShell). Replace the placeholders with the appropriate connection strings:
 
@@ -221,29 +268,70 @@ Visit [http://localhost:3000](http://localhost:3000) to access the application. 
 ### Project Structure
 
 - `app/` — Pages and API routes.
-- `components/` — Reusable components.
-- `lib/` — Shared application logic and database access.
+- `components/` — Reusable interface components.
+- `lib/` — Shared application logic, prerequisite evaluation, caching, and database access.
 - `prisma/` — Database schema and migrations.
 - `public/` — Static assets.
-- `scripts/` — Utility scripts and logic tests.
+- `scripts/` — Utility scripts, transcript converters, and unit tests.
 - `tests/` — Playwright tests, page objects, and fixtures.
 - `.github/workflows/` — GitHub Actions workflows.
 
+### Application Architecture
+
+**Accounts and Academic History:** Students can upload CSV and PDF transcripts to personalize their course eligibility results. Transcripts are processed in the browser, and only the necessary academic information and save details are retained. Students can replace or remove their saved transcript.
+
+**Course Data and Eligibility:** Course information is retrieved from UH's course API. Prerequisites are evaluated against a student's completed and in-progress courses to provide eligibility guidance, rather than a guarantee of registration. Instructor ratings are retrieved separately from Rate My Professors.
+
+**Semester Planning:** Students can create and save semester plans using published UH Mānoa course offerings. The Planner also supports provisional planning for future semesters whose offerings have not yet been published.
+
+**Friends and Collaborative Planning:** Students can connect with friends, share semester plans, compare schedules, identify shared downtime, and discover mutually eligible courses. Plan sharing and eligibility sharing are managed separately. Mutual eligibility requires permission from both students and does not expose their grades or academic histories.
+
+### Course Data Caching and Outage Handling
+
+To reduce the impact of UH API outages, Class Detective saves previously retrieved course information in its database. When live data is unavailable, the application can display cached information while informing users that it may be outdated. Stale seat availability is not presented as current.
+
+With the development server running normally, warm the cache for selected departments:
+
+```bash
+node scripts/warm-course-cache.mjs http://localhost:3000 202730 MAN ICS MATH COMG
+```
+
+This example uses Spring 2027 (`202730`) at UH Mānoa (`MAN`). To simulate an outage, stop the server and run the following in PowerShell:
+
+```powershell
+$env:COURSE_DATA_OFFLINE = '1'
+npm run dev
+```
+
+On macOS/Linux, use `COURSE_DATA_OFFLINE=1 npm run dev`. Previously cached course data should remain available; uncached offerings cannot be retrieved during a complete outage.
+
+To restore live retrieval, stop the server, run `Remove-Item Env:COURSE_DATA_OFFLINE` in PowerShell (or `unset COURSE_DATA_OFFLINE` on macOS/Linux), and restart with `npm run dev`. This simulation only applies in development.
+
 ### Development and Testing
 
-Create an `issue-XX` branch from the latest `main` branch when making changes. Modify the relevant pages, components, or shared logic and use the local development server to review your changes. Test your changes before submitting a pull request:
+Create an `issue-XX` branch from the latest `main` branch when making changes. Use the local development server to review your changes and run the following checks before submitting a pull request:
 
 ```bash
 npm run lint
+npm run test:unit
 npm run build
 npx playwright install chromium
 npm run db:migrate:playwright
 npm run test:e2e
 ```
 
-Playwright starts its own Next.js server on port 3100 and uses the dedicated testing database configured in `.env.local`. Tests use fictional student accounts and may leave records in the testing database. To view the HTML report, run `npx playwright show-report`.
+Unit tests verify individual functions and shared application logic. Playwright tests verify user interactions through a browser. Playwright starts its own Next.js server on port 3100 and uses the dedicated testing database configured in `.env.local`. Its student fixtures create fictional accounts and attempt to remove them after testing. Interrupted runs may leave test records behind. Always use fictional data for development and testing.
 
-Open a pull request targeting `main`, reference the corresponding issue, and request a peer review. GitHub Actions runs ESLint and Playwright on pull requests and pushes to `main`. Both testing database connection strings must be configured as repository secrets named `PLAYWRIGHT_DATABASE_URL` and `PLAYWRIGHT_DATABASE_URL_POOLED`. Resolve failing checks before merging.
+To rerun failed browser tests or view the HTML report:
+
+```bash
+npx playwright test --last-failed
+npx playwright show-report
+```
+
+### Continuous Integration
+
+Open a pull request targeting `main`, reference the corresponding issue, and request a peer review. GitHub Actions runs a production build, ESLint, unit tests, and Playwright on pull requests and pushes to `main`. Both testing database connection strings must be configured as repository secrets named `PLAYWRIGHT_DATABASE_URL` and `PLAYWRIGHT_DATABASE_URL_POOLED`. Resolve failing checks before merging.
 
 ### Deployment
 
@@ -266,14 +354,9 @@ Our development is organized through GitHub issues and milestone project boards.
 - [Team Contract](https://docs.google.com/document/d/1NyuTZiJUWoBOSJZe7WiHT4qbRAU3zjKPXhlXxllPdr8/edit?usp=sharing)
 - [Effort Estimation Report](https://docs.google.com/spreadsheets/d/1NhPYxTHC_8gx3zX72aKr2hsItOwru17b8QFsOk_DV6c/edit?usp=sharing)
 
-## Beyond the Basic Features
+## Future Improvements
 
-After the core features are working, additional features we may explore include:
-
-- Professor ratings and additional professor-based filtering.
-- More advanced sorting and filters for semester and campus.
-- Expanded transcript history tools.
-- Account profile customization.
+Future work could include more comprehensive prerequisite interpretation and additional course search filters.
 
 ## Community Feedback
 
@@ -371,11 +454,13 @@ Overall, feedback from the five community members was positive. Testers apprecia
 The most common areas for improvement involved user interface consistency, reducing unnecessary interactions, improving course information reliability, and providing additional integrations with UH resources. Testers also suggested several potential future features, including dark mode, campus maps, improved transcript integration, and additional planning tools.
 
 
-## Development Team
+## Contact Us
 
-- Jenna Harrison
-- Evan Morgan
-- John Leevi Domingo
-- Charles Thompson
+Class Detective was developed by:
+
+- [Jenna Harrison](https://jennaharrison.github.io/)
+- [Evan Morgan](https://evanmmorgan.github.io/)
+- [John Leevi Domingo](https://johnleevidomingo.github.io/)
+- [Charles Thompson](https://charleythompson.github.io/)
 
 For questions or feedback, contact the development team through [GitHub issues](https://github.com/class-detective/class-detective/issues).
